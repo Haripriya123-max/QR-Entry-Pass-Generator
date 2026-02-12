@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security Scanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<script>
+if (localStorage.getItem("role") !== "security")
+  location.href = "login.html";
+</script>
+
+<div class="container" style="max-width:450px">
+  <div class="header">Security Scanner</div>
+
+  <div id="reader"></div>
+  <div class="details" id="scanResult"></div>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+new Html5Qrcode("reader").start(
+  { facingMode:"environment" },
+  { fps:10, qrbox:200 },
+  async qr => {
+    const res = await fetch("http://localhost:5000/scan/verify",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({ qr })
+    });
+
+    const data = await res.json();
+
+    if (data.status === "Granted") {
+      scanResult.innerHTML = `
+        <h3>Access Granted</h3>
+        <p>Name: ${data.student.name}</p>
+        <p>Dept: ${data.student.dept}</p>
+        <p>Year: ${data.student.year}</p>
+      `;
+    } else {
+      scanResult.innerHTML = `<h3>${data}</h3>`;
+    }
+  }
+);
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

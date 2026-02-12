@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Entry Pass Generator</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc, #ff6a00);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:95%;
+  max-width:1000px;
+  display:flex;
+  gap:30px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.form-section{
+  flex:1;
+  color:white;
+}
+
+.form-section h2{
+  margin-bottom:20px;
+  font-size:28px;
+  background: linear-gradient(90deg,#fff,#ffd700);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.input-group{
+  margin-bottom:20px;
+}
+
+.input-group label{
+  font-size:14px;
+  margin-bottom:5px;
+  display:block;
+}
+
+.input-group input, select{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  font-size:14px;
+}
+
+.input-group input::placeholder{
+  color:#eee;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background: linear-gradient(45deg,#ff416c,#ff4b2b);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background: linear-gradient(45deg,#00c6ff,#0072ff);
+}
+
+.pass-preview{
+  flex:1;
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.pass-preview h3{
+  margin-bottom:15px;
+  color:#6a11cb;
+}
+
+.pass-card{
+  background: linear-gradient(135deg,#ffecd2,#fcb69f);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.pass-card p{
+  margin:5px 0;
+  font-weight:500;
+}
+
+#qrcode{
+  margin-top:15px;
+}
+
+@media(max-width:768px){
+  .container{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- FORM SECTION -->
+  <div class="form-section">
+    <h2>🎫 QR Entry Pass Generator</h2>
+
+    <div class="input-group">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-group">
+      <label>Purpose</label>
+      <select id="purpose">
+        <option>Event Entry</option>
+        <option>College Entry</option>
+        <option>Guest Visit</option>
+      </select>
+    </div>
+
+    <button onclick="generatePass()">Generate QR Pass</button>
+  </div>
+
+  <!-- PREVIEW SECTION -->
+  <div class="pass-preview">
+    <h3>🎟 Entry Pass Preview</h3>
+
+    <div class="pass-card">
+      <p id="previewName">Name: -</p>
+      <p id="previewEmail">Email: -</p>
+      <p id="previewPurpose">Purpose: -</p>
+
+      <div id="qrcode"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function generatePass(){
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const purpose = document.getElementById("purpose").value;
+
+  if(!name || !email){
+    alert("Please fill all fields");
+    return;
+  }
+
+  document.getElementById("previewName").innerText = "Name: " + name;
+  document.getElementById("previewEmail").innerText = "Email: " + email;
+  document.getElementById("previewPurpose").innerText = "Purpose: " + purpose;
+
+  const qrData = `Name: ${name}, Email: ${email}, Purpose: ${purpose}`;
+
+  document.getElementById("qrcode").innerHTML = "";
+
+  new QRCode(document.getElementById("qrcode"), {
+    text: qrData,
+    width: 120,
+    height: 120,
+  });
+}
+</script>
+
+</body>
+</html>
+

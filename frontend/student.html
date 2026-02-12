@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+if (localStorage.getItem("role") !== "student")
+  location.href = "login.html";
+</script>
+
+<div class="container" style="max-width:450px">
+  <div class="header">Student Dashboard</div>
+
+  <button onclick="generateQR()">Generate Student QR</button>
+  <button onclick="generateVisitorQR()">Generate Visitor QR</button>
+
+  <img id="qrImage">
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

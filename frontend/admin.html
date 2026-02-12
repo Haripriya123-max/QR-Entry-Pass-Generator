@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+if (localStorage.getItem("role") !== "admin")
+  location.href = "login.html";
+</script>
+
+<div class="container">
+  <div class="header">Admin Dashboard</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Students</h3>
+      <div id="studentList"></div>
+
+      <h3 style="margin-top:20px">Security Staff</h3>
+      <div id="securityList"></div>
+    </div>
+
+    <div class="card details" id="details">
+      <h3>Details</h3>
+      <p>Select a user</p>
+    </div>
+  </div>
+
+  <button onclick="viewLogs()">View Entry Logs</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+const students = [
+  { id:"S101", name:"Arun", dept:"CSE", year:"3rd", active:true },
+  { id:"S102", name:"Divya", dept:"ECE", year:"2nd", active:true }
+];
+
+const security = [
+  { id:"SEC01", name:"Ramesh", shift:"Morning" },
+  { id:"SEC02", name:"Suresh", shift:"Night" }
+];
+
+students.forEach(s => {
+  const div = document.createElement("div");
+  div.className = "list-item";
+  div.innerText = `${s.id} - ${s.name}`;
+  div.onclick = () => {
+    details.innerHTML = `
+      <h3>Student Details</h3>
+      <p><b>ID:</b> ${s.id}</p>
+      <p><b>Name:</b> ${s.name}</p>
+      <p><b>Dept:</b> ${s.dept}</p>
+      <p><b>Year:</b> ${s.year}</p>
+      <p><b>Status:</b> ${s.active ? "Active" : "Blocked"}</p>
+      <button onclick="toggleStudent('${s.id}')">Enable / Disable</button>
+    `;
+  };
+  studentList.appendChild(div);
+});
+
+security.forEach(sec => {
+  const div = document.createElement("div");
+  div.className = "list-item";
+  div.innerText = `${sec.id} - ${sec.name}`;
+  div.onclick = () => {
+    details.innerHTML = `
+      <h3>Security Details</h3>
+      <p><b>ID:</b> ${sec.id}</p>
+      <p><b>Name:</b> ${sec.name}</p>
+      <p><b>Shift:</b> ${sec.shift}</p>
+    `;
+  };
+  securityList.appendChild(div);
+});
+</script>
+
+</body>
+</html>
